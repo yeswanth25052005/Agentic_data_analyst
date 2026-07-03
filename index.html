@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agentic AI Data Analyst</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────────────────────────── -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">🤖</span>
+      <div>
+        <h1>Agentic AI Data Analyst</h1>
+        <p>Multi-Agent Pipeline · ReAct Architecture · Autonomous Analysis</p>
+      </div>
+    </div>
+    <div class="badge">v1.0 · Python 3.12 · Flask</div>
+  </div>
+</header>
+
+<!-- ── MAIN ───────────────────────────────────────────────────────── -->
+<main>
+
+  <!-- Upload Card -->
+  <section class="card upload-card" id="uploadSection">
+    <h2>📂 Upload Dataset</h2>
+    <p class="subtitle">Drop a CSV file and the agent pipeline will autonomously analyse it for you.</p>
+
+    <div class="drop-zone" id="dropZone">
+      <div class="drop-icon">📊</div>
+      <p><strong>Drag & drop</strong> your CSV here</p>
+      <p class="or">— or —</p>
+      <label class="btn-outline" for="fileInput">Browse File</label>
+      <input type="file" id="fileInput" accept=".csv" hidden/>
+    </div>
+
+    <div id="fileInfo" class="file-info hidden"></div>
+
+    <div class="sample-hint">
+      No CSV? <a href="/static/sample_sales.csv" download>Download sample dataset</a>
+    </div>
+
+    <button class="btn-primary" id="analyzeBtn" disabled>
+      🚀 Run Agent Pipeline
+    </button>
+  </section>
+
+  <!-- Loading / Agent Log -->
+  <section class="card hidden" id="loadingSection">
+    <h2>⚙️ Agent Pipeline Running…</h2>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="agentLog" class="agent-log"></div>
+  </section>
+
+  <!-- Results -->
+  <section class="hidden" id="resultsSection">
+
+    <!-- Stats row -->
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <!-- Report -->
+    <div class="card" id="reportCard">
+      <h2>📋 Executive Report</h2>
+      <div id="reportContent"></div>
+    </div>
+
+    <!-- Agent log (final) -->
+    <div class="card">
+      <h2>🤖 Agent Activity Log</h2>
+      <div id="finalAgentLog" class="agent-log-final"></div>
+    </div>
+
+    <!-- Charts -->
+    <div class="card">
+      <h2>📊 Visualisations</h2>
+      <div id="chartsGrid" class="charts-grid"></div>
+    </div>
+
+    <!-- Analysis tables -->
+    <div id="analysisSection"></div>
+
+    <button class="btn-outline reset-btn" id="resetBtn">🔄 Analyse Another File</button>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer>
+  <p>Agentic AI Data Analyst · Built with Flask &amp; Python · Virothi Sai Yeswanth</p>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
